@@ -196,6 +196,9 @@ article.cc{position:relative}
 .btn-p{background:var(--vert);color:#fff;border-color:var(--vert)}
 .btn-p:hover{background:var(--vert-fonce);border-color:var(--vert-fonce)}
 .btn-large{grid-column:1/-1}
+.terrain{display:grid;gap:6px}
+.terrain .btn{text-decoration:none}
+.terrain small{font-size:17px;color:var(--encre-2);line-height:1.35}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .btn-maquette{border-style:dashed;border-color:var(--or);color:var(--or-texte);background:var(--or-clair)}
 .carte-cadre{border-radius:var(--r-m);overflow:hidden;border:1px solid var(--trait);background:var(--terre)}
@@ -718,6 +721,7 @@ function ecranFiche(c, e) {
       <div class="depart"><i class="d"></i><span><b>Départ</b> · ${esc(dep || a0.nom)}${a0.metro ? ` (${a0.metro.lignes.includes('B') ? 'RER' : 'ligne'} ${esc(a0.metro.lignes)})` : ''}</span><span class="trait"></span><span></span><i class="a"></i><span><b>Arrivée</b> · ${esc(arr || aN.nom)}</span></div>
       <div class="actions"><button class="btn btn-p btn-large" data-marcher="${c.id}">${ic('marcher')}Commencer la marche</button>
         <button class="btn" data-tour="${c.id}">${ic('photos')}Tour en photos</button><button class="btn" data-fav="${c.id}" aria-pressed="${S.fav.has(c.id)}">${ic('coeur')}${S.fav.has(c.id) ? 'Enregistré' : 'Enregistrer'}</button></div>
+      <div class="terrain"><a class="btn btn-p" href="${esc(c.jw_clair)}" target="_blank" rel="noopener">${ic('marcher')}Marcher pour de vrai, avec le GPS</a><small>La page de terrain du circuit : l’itinéraire jusqu’au départ, puis ta position et le prochain arrêt.</small></div>
       <div class="carte-cadre">${carteCircuit(c, 354, 1.2, {cid: c.id})}<button class="sur-plan" data-plan="${c.id}">${ic('plan')}Voir sur le plan</button></div>
       <h3 class="sec-titre">Les ${c.n_arrets} arrêts</h3>
       <p class="credit" style="margin:-8px 0 0">Touche un arrêt pour voir sa photo et son récit.</p>
